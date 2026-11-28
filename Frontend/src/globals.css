@@ -1,4 +1,4 @@
-﻿@import 'tailwindcss';
+@import 'tailwindcss';
 @plugin "daisyui" {
   themes: false;
   exclude: scrollbar;
@@ -10,12 +10,12 @@
   color-scheme: dark;
   /* Dina färger (oförändrade) */
   --color-primary: #fecb00;
-  --color-secondary: #171f2a;
+  --color-secondary: #000000;
   --color-accent: #fecb00;
-  --color-neutral: #142638;
-  --color-base-100: #132733;
-  --color-base-200: #15232f;
-  --color-base-300: #171f2a;
+  --color-neutral: #141414;
+  --color-base-100: #181818;
+  --color-base-200: #0e0e0e;
+  --color-base-300: #000000;
   --color-base-content: #ffffff;
   --color-info: #005293;
   --color-success: #36d399;
@@ -123,14 +123,14 @@ input[type='number'] {
       background-color: color-mix(in oklab, var(--color-base-200), #000 7%);
     }
     .input.bg-base-300:not(:disabled):hover {
-      background-color: color-mix(in oklab, var(--color-base-300), #000 7%);
+      background-color: color-mix(in oklab, var(--color-base-300), #fff 7%);
     }
   }
 }
 
 @theme {
-  --color-base-400: #49515b;
-  --color-custom: #2e3640;
+  --color-base-400: #2e2e2e;
+  --color-custom: #1c1c1c;
   --color-primary-yellow: #fecb00;
 }
 
