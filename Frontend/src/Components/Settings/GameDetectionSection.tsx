@@ -70,7 +70,7 @@ const presetSummary = (preset: VideoQualityPreset, maxDisplayHeight: number) =>
   })[preset];
 
 // Darkens like the inputs and dropdowns on hover (globals.css)
-const OPTION_HOVER = 'hover:bg-[color-mix(in_oklab,var(--color-base-300),#000_7%)]';
+const OPTION_HOVER = 'hover:bg-[color-mix(in_oklab,var(--color-base-300),#fff_7%)]';
 
 const RECORD_OPTIONS: { label: string; description: string; value: boolean | null }[] = [
   { label: 'Auto', description: 'Follows Auto-Record Games', value: null },

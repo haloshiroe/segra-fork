@@ -234,10 +234,10 @@ export default function ContentCard({
         {type !== 'Highlight' && (
           <>
             {/* Mirrors the loaded card's figure/body exactly so the skeleton is the same height. */}
-            <figure className="relative aspect-video box-content border border-b-0 border-[#49515b] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(#49515b,#49515b)_border-box]">
+            <figure className="relative aspect-video box-content border border-b-0 border-[var(--color-base-400)] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(var(--color-base-400),var(--color-base-400))_border-box]">
               <div className="skeleton w-full h-full rounded-none bg-base-200/75"></div>
             </figure>
-            <div className="card-body gap-1 pt-2 border border-t-0 border-[#49515b] rounded-b-[inherit]">
+            <div className="card-body gap-1 pt-2 border border-t-0 border-[var(--color-base-400)] rounded-b-[inherit]">
               <div className="flex justify-between items-center">
                 <h2 className="card-title !block w-3/4">
                   {/* Title Skeleton */}
@@ -582,7 +582,7 @@ export default function ContentCard({
       <div
         ref={cardRef}
         data-content-id={content!.id}
-        className={`card card-compact bg-base-300 w-full border border-[#49515b] ${isSelected ? '!outline !outline-1 !outline-primary' : ''}`}
+        className={`card card-compact bg-base-300 w-full border border-[var(--color-base-400)] ${isSelected ? '!outline !outline-1 !outline-primary' : ''}`}
         style={{ height: placeholderHeight! }}
       />
     );
@@ -601,7 +601,7 @@ export default function ContentCard({
       onContextMenu={openContextMenu}
     >
       {/* Draws its own border over a border-colored underlay so the rounded thumbnail corners have no dark seam. */}
-      <figure className="relative aspect-video box-content border border-b-0 border-[#49515b] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(#49515b,#49515b)_border-box]">
+      <figure className="relative aspect-video box-content border border-b-0 border-[var(--color-base-400)] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(var(--color-base-400),var(--color-base-400))_border-box]">
         {/* Shimmer crossfades out as the image fades in, so the figure never flashes black. */}
         <div
           className={`absolute inset-0 rounded-none bg-base-200/75 transition-opacity duration-200 ${thumbnailLoaded || liveThumbnail ? 'opacity-0' : 'skeleton opacity-100'}`}
@@ -633,7 +633,7 @@ export default function ContentCard({
           <MatchTooltip
             match={singleMatch}
             image={singleMatchImage}
-            className={`absolute bottom-2 left-2 flex ${singleMatchAvatar ? 'flex-row' : 'flex-col'} max-w-[calc(100%-6rem)] overflow-hidden bg-black/75 text-white text-[13px] leading-4 rounded-[7px] border border-[#49515b]`}
+            className={`absolute bottom-2 left-2 flex ${singleMatchAvatar ? 'flex-row' : 'flex-col'} max-w-[calc(100%-6rem)] overflow-hidden bg-black/75 text-white text-[13px] leading-4 rounded-[7px] border border-[var(--color-base-400)]`}
           >
             {singleMatchAvatar && (
               <img
@@ -758,7 +758,7 @@ export default function ContentCard({
         )}
       </figure>
 
-      <div className="card-body gap-1 pt-2 border border-t-0 border-[#49515b] rounded-b-[inherit]">
+      <div className="card-body gap-1 pt-2 border border-t-0 border-[var(--color-base-400)] rounded-b-[inherit]">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             {gameIcon && <GameIcon src={gameIcon.src} kind={gameIcon.kind} />}

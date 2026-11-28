@@ -87,7 +87,7 @@ export default function LiveSessionCard({
         sendMessageToBackend('OpenRecordingSnapshot');
       }}
     >
-      <figure className="relative aspect-video border border-b-0 border-[#49515b] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(#49515b,#49515b)_border-box]">
+      <figure className="relative aspect-video border border-b-0 border-[var(--color-base-400)] [background:linear-gradient(#000,#000)_padding-box,linear-gradient(var(--color-base-400),var(--color-base-400))_border-box]">
         <div
           className={`absolute inset-0 rounded-none bg-base-200/75 transition-opacity duration-200 ${thumbnailLoaded ? 'opacity-0' : 'opacity-100'}`}
         ></div>
@@ -116,7 +116,7 @@ export default function LiveSessionCard({
         )}
       </figure>
 
-      <div className="card-body gap-1 pt-2 border border-t-0 border-[#49515b] rounded-b-[inherit]">
+      <div className="card-body gap-1 pt-2 border border-t-0 border-[var(--color-base-400)] rounded-b-[inherit]">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2 min-w-0 flex-1">
             <GameIcon

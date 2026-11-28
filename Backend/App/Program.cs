@@ -40,6 +40,9 @@ namespace Segra.Backend.App
         [DllImport("user32.dll")]
         static extern IntPtr GetForegroundWindow();
 
+        [DllImport("dwmapi.dll")]
+        static extern int DwmSetWindowAttribute(IntPtr hWnd, int attribute, ref int value, int size);
+
         [DllImport("user32.dll")]
         static extern uint GetWindowThreadProcessId(IntPtr hWnd, IntPtr processId);
 
@@ -935,8 +938,26 @@ namespace Segra.Backend.App
             });
 
             Window.Show();
+#if WINDOWS
+            BlackenTitleBar(Window.WindowHandle);
+#endif
             Log.Information("Window shown in {Elapsed}ms", _windowCreateStopwatch.ElapsedMilliseconds);
         }
+
+#if WINDOWS
+        // Matches the OLED theme. Windows 10 has no caption color and keeps its dark title bar.
+        private static void BlackenTitleBar(IntPtr hWnd)
+        {
+            const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+            const int DWMWA_CAPTION_COLOR = 35;
+
+            // White title text and buttons, then a black bar behind them (colors are 0x00BBGGRR)
+            int dark = 1;
+            int black = 0;
+            _ = DwmSetWindowAttribute(hWnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int));
+            _ = DwmSetWindowAttribute(hWnd, DWMWA_CAPTION_COLOR, ref black, sizeof(int));
+        }
+#endif
 
         private static Size GetDefaultWindowSize()
         {
