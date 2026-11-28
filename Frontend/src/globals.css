@@ -14,7 +14,7 @@
   --color-accent: #fecb00;
   --color-neutral: #141414;
   --color-base-100: #181818;
-  --color-base-200: #0e0e0e;
+  --color-base-200: #000000;
   --color-base-300: #000000;
   --color-base-content: #ffffff;
   --color-info: #005293;
@@ -120,7 +120,7 @@ input[type='number'] {
   }
   @media (hover: hover) {
     .input.bg-base-200:not(:disabled):hover {
-      background-color: color-mix(in oklab, var(--color-base-200), #000 7%);
+      background-color: color-mix(in oklab, var(--color-base-200), #fff 7%);
     }
     .input.bg-base-300:not(:disabled):hover {
       background-color: color-mix(in oklab, var(--color-base-300), #fff 7%);
@@ -321,4 +321,35 @@ dialog:focus,
   --tw-ring-color: transparent !important;
   --tw-ring-offset-color: transparent !important;
   box-shadow: none !important;
+}
+
+/* OLED black: surfaces share pure black, so hovers lighten instead of darken and modals get an edge */
+@layer utilities {
+  @media (hover: hover) {
+    .hover\:bg-base-200:not(:disabled):hover,
+    .hover\:bg-base-300:not(:disabled):hover,
+    .enabled\:hover\:bg-base-300:enabled:hover,
+    .btn:not(
+        .btn-primary,
+        .btn-accent,
+        .btn-error,
+        .btn-warning,
+        .btn-success,
+        .btn-info,
+        .btn-ghost,
+        .btn-link,
+        .bg-primary,
+        .bg-accent,
+        .bg-error,
+        .bg-white\/10,
+        .btn-disabled,
+        :disabled,
+        [disabled]
+      ):hover {
+      background-color: var(--color-custom);
+    }
+  }
+  .modal-box {
+    border: 1px solid var(--color-base-400);
+  }
 }
