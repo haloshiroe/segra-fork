@@ -134,6 +134,8 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\**" Exclude="Resources\wwwroot\**" />
+    <!-- Each game integration's own assets, such as its timeline marker icons, see MarkerIcons -->
+    <EmbeddedResource Include="Backend\Games\*\Assets\*" />
     <FrontendSourceFiles Include="Frontend\src\**\*;Frontend\public\**\*;Frontend\index.html;Frontend\package.json;Frontend\package-lock.json;Frontend\vite.config.*;Frontend\tsconfig*.json" />
   </ItemGroup>
 

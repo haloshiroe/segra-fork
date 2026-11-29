@@ -145,6 +145,10 @@ export interface Bookmark {
   type: BookmarkType;
   subtype?: BookmarkSubtype;
   time: string;
+  // Set by the integration that made the bookmark, the type's defaults when missing
+  icon?: string;
+  label?: string;
+  color?: string;
 }
 
 export interface Recording {
