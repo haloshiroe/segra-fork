@@ -2054,8 +2054,8 @@ export default function VideoComponent({ video }: { video: Content }) {
         end: Math.min(duration, timeStringToSeconds(match.endTime)),
       }))
       .filter((range) => range.end > range.start);
-    // A single match already shows on the video's card
-    return ranges.length > 1 ? ranges : [];
+    // A single match already shows on the video's card, unless its title says what it was
+    return ranges.length > 1 || ranges.some(({ match }) => match.title) ? ranges : [];
   }, [video.matches, duration]);
 
   const seekToTime = (time: number) => {
@@ -2747,7 +2747,7 @@ export default function VideoComponent({ video }: { video: Content }) {
                     // Without a result the match is named by its position instead
                     const lead = match.result
                       ? score
-                      : [`Match ${index + 1}`, score].filter(Boolean).join(' ');
+                      : [match.title ?? `Match ${index + 1}`, score].filter(Boolean).join(' ');
                     const matchImage = getMatchImage(video.igdbId, match);
                     return (
                       <div

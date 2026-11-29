@@ -35,7 +35,8 @@ export default function MatchTooltip({
     !image?.square && match.character,
     kda && `${match.assists != null ? 'K/D/A' : 'K/D'} ${kda}`,
   ].filter(Boolean);
-  const hasContent = !!image || !!match.map || details.length > 0;
+  const name = match.title ?? match.map;
+  const hasContent = !!image || !!name || details.length > 0;
   const wideImage = image && !image.square;
 
   // Kept inside the window; the text-only tooltip is narrower but this is a safe bound
@@ -96,7 +97,7 @@ export default function MatchTooltip({
                   />
                 )}
                 <div className="px-2 pt-1.5 pb-1 whitespace-nowrap">
-                  {match.map && <div className="text-xs font-semibold text-white">{match.map}</div>}
+                  {name && <div className="text-xs font-semibold text-white">{name}</div>}
                   {details.length > 0 && (
                     <div className="mt-0.5 text-[11px] text-gray-300">{details.join(' · ')}</div>
                   )}

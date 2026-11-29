@@ -127,6 +127,12 @@ const GAME_INTEGRATIONS: GameIntegration[] = [
     backgroundImage: 'https://segra.tv/api/games/cover/co8fu7',
   },
   {
+    id: 'aimbeast',
+    name: 'Aimbeast',
+    settingsKey: 'aimbeast',
+    backgroundImage: 'https://segra.tv/api/games/cover/co4blt',
+  },
+  {
     id: 'deadlock',
     name: 'Deadlock',
     settingsKey: 'deadlock',

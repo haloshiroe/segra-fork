@@ -11,6 +11,8 @@ namespace Segra.Backend.Core.Models
         // Rounds won and lost
         public int? Score { get; set; }
         public int? OpponentScore { get; set; }
+        // Names the match where there is no result, e.g. the scenario of an aim trainer
+        public string? Title { get; set; }
         public string? Map { get; set; }
         public string? Mode { get; set; }
         // Hero or champion
