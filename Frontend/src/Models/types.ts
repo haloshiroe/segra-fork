@@ -118,6 +118,7 @@ export enum BookmarkType {
   Goal = 'Goal',
   Assist = 'Assist',
   Death = 'Death',
+  Objective = 'Objective',
 }
 
 export const includeInHighlight = (type: BookmarkType): boolean =>

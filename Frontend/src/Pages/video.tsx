@@ -2009,6 +2009,7 @@ export default function VideoComponent({ video }: { video: Content }) {
       BookmarkType.Goal,
       BookmarkType.Assist,
       BookmarkType.Death,
+      BookmarkType.Objective,
       BookmarkType.Manual,
     ];
     return order.filter((type) => video.bookmarks.some((b) => b.type === type));

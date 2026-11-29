@@ -34,7 +34,8 @@ namespace Segra.Backend.Core.Models
         [IncludeInHighlight] Kill,
         [IncludeInHighlight] Goal,
         Assist,
-        Death
+        Death,
+        Objective
     }
 
     /// <summary>
