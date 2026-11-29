@@ -62,6 +62,8 @@ const getActionLabel = (action: HotkeyAction): string => {
       return 'Start / Stop Recording';
     case HotkeyAction.TogglePreview:
       return 'Toggle Recording Preview';
+    case HotkeyAction.ResetScenario:
+      return 'Aimbeast Scenario Reset';
     default:
       return action;
   }
@@ -71,6 +73,8 @@ const getActionHint = (action: HotkeyAction): string | null => {
   switch (action) {
     case HotkeyAction.ToggleRecording:
       return 'Records the focused game, or your display if no game is focused. Stops any active recording.';
+    case HotkeyAction.ResetScenario:
+      return "Set to Aimbeast's restart key, so a run you restart partway gets its own section.";
     default:
       return null;
   }

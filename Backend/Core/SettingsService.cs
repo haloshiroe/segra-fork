@@ -618,6 +618,12 @@ namespace Segra.Backend.Core
                     current.Deadlock.Enabled = updated.Deadlock.Enabled;
                     hasChanges = true;
                 }
+                if (current.Aimbeast.Enabled != updated.Aimbeast.Enabled)
+                {
+                    Log.Information($"GameIntegrations.Aimbeast.Enabled changed from '{current.Aimbeast.Enabled}' to '{updated.Aimbeast.Enabled}'");
+                    current.Aimbeast.Enabled = updated.Aimbeast.Enabled;
+                    hasChanges = true;
+                }
                 if (current.Battlefield6.Enabled != updated.Battlefield6.Enabled)
                 {
                     Log.Information($"GameIntegrations.Battlefield6.Enabled changed from '{current.Battlefield6.Enabled}' to '{updated.Battlefield6.Enabled}'");

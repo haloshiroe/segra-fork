@@ -161,9 +161,10 @@ namespace Segra.Backend.Games
         /// Captures a region of the game and runs OCR on it, rotated clockwise by the given degrees.
         /// Local contrast keeps only what is brighter than its surroundings, for light text over bright scenery,
         /// and drops long horizontal lines like the outlines of boxed labels.
+        /// A reference height can be given for text of another size than the main region's.
         /// Returns null when no frame is available.
         /// </summary>
-        protected async Task<OcrResult?> Recognize(GameCapture source, CropRegion crop, int threshold, float rotation = 0, bool localContrast = false)
+        protected async Task<OcrResult?> Recognize(GameCapture source, CropRegion crop, int threshold, float rotation = 0, bool localContrast = false, int? referenceHeight = null)
         {
             var srcW = source.Width;
             var srcH = source.Height;
@@ -228,7 +229,8 @@ namespace Segra.Backend.Games
             }
 
             // Scale to the reference height, Windows OCR misses small text at low resolutions
-            var scale = _config.ReferenceHeight > 0 ? (double)_config.ReferenceHeight / srcH : 1;
+            var reference = referenceHeight ?? _config.ReferenceHeight;
+            var scale = reference > 0 ? (double)reference / srcH : 1;
             using var transformed = scale != 1 || rotation != 0 ? Transform(bitmap, scale, rotation) : null;
 
             // Convert Bitmap to SoftwareBitmap for Windows OCR

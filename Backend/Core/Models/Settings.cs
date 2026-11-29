@@ -126,7 +126,8 @@ namespace Segra.Backend.Core.Models
                 new Hotkey(new List<int> { 119 }, HotkeyAction.CreateBookmark, true), // 119 is F8
                 new Hotkey(new List<int> { 120 }, HotkeyAction.ToggleRecording, true), // 120 is F9
                 new Hotkey(new List<int> { 121 }, HotkeyAction.SaveReplayBuffer, true), // 121 is F10
-                new Hotkey(new List<int> { 122 }, HotkeyAction.TogglePreview, true) // 122 is F11
+                new Hotkey(new List<int> { 122 }, HotkeyAction.TogglePreview, true), // 122 is F11
+                new Hotkey(new List<int> { 70 }, HotkeyAction.ResetScenario, true) // 70 is F, Aimbeast's own key
             };
         }
 
@@ -1832,6 +1833,9 @@ namespace Segra.Backend.Core.Models
 
         [JsonPropertyName("deadlock")]
         public GameIntegrationSettings Deadlock { get; set; } = new GameIntegrationSettings(true);
+
+        [JsonPropertyName("aimbeast")]
+        public GameIntegrationSettings Aimbeast { get; set; } = new GameIntegrationSettings(true);
 
         [JsonPropertyName("battlefield6")]
         public GameIntegrationSettings Battlefield6 { get; set; } = new GameIntegrationSettings(true);

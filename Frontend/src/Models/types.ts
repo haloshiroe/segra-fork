@@ -43,6 +43,7 @@ export interface Match {
   result?: MatchResult;
   score?: number;
   opponentScore?: number;
+  title?: string;
   map?: string;
   mode?: string;
   character?: string;
@@ -133,6 +134,7 @@ export enum HotkeyAction {
   SaveReplayBuffer = 'SaveReplayBuffer',
   ToggleRecording = 'ToggleRecording',
   TogglePreview = 'TogglePreview',
+  ResetScenario = 'ResetScenario',
 }
 
 export interface Hotkey {
@@ -279,6 +281,7 @@ export interface GameIntegrations {
   gta: GameIntegrationSettings;
   rainbowSixSiege: GameIntegrationSettings;
   wardogs: GameIntegrationSettings;
+  aimbeast: GameIntegrationSettings;
   deadlock: GameIntegrationSettings;
   battlefield6: GameIntegrationSettings;
   valorant: GameIntegrationSettings;
@@ -554,6 +557,7 @@ export const initialSettings: Settings = {
     { keys: [120], action: HotkeyAction.ToggleRecording, enabled: true }, // 120 is F9
     { keys: [121], action: HotkeyAction.SaveReplayBuffer, enabled: true }, // 121 is F10
     { keys: [122], action: HotkeyAction.TogglePreview, enabled: true }, // 122 is F11
+    { keys: [70], action: HotkeyAction.ResetScenario, enabled: true }, // 70 is F
   ],
   games: [],
   autoRecordGames: true,
@@ -570,6 +574,7 @@ export const initialSettings: Settings = {
     gta: { enabled: true },
     rainbowSixSiege: { enabled: true },
     wardogs: { enabled: true },
+    aimbeast: { enabled: true },
     deadlock: { enabled: true },
     battlefield6: { enabled: true },
     valorant: { enabled: true },

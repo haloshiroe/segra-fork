@@ -393,6 +393,10 @@ namespace Segra.Backend.Windows.Input
                     }
                     break;
 
+                case HotkeyAction.ResetScenario:
+                    GameIntegrationService.OnResetHotkey();
+                    break;
+
                 case HotkeyAction.TogglePreview:
                     if (recording != null)
                     {

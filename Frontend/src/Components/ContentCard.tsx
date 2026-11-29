@@ -297,7 +297,7 @@ export default function ContentCard({
   const singleMatchName =
     singleMatchImage || singleMatch?.result || singleMatchScore
       ? undefined
-      : (singleMatch?.map ?? singleMatch?.character);
+      : (singleMatch?.title ?? singleMatch?.map ?? singleMatch?.character);
   const singleMatchHasRow =
     !!singleMatchAvatar || !!singleMatch?.result || !!singleMatchScore || !!singleMatchName;
   const matchRecord = getMatchRecord(matches);

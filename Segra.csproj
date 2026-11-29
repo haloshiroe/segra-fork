@@ -112,6 +112,7 @@
     <Compile Remove="Backend\Games\SteamTimeline\**\*.cs" />
     <Compile Remove="Backend\Games\Wardogs\WardogsIntegration.cs" />
     <Compile Remove="Backend\Games\Deadlock\**\*.cs" />
+    <Compile Remove="Backend\Games\Aimbeast\AimbeastIntegration.cs" />
     <Compile Remove="Backend\Games\Battlefield6\Battlefield6Integration.cs" />
     <Compile Remove="Backend\Games\Valorant\ValorantIntegration.cs" />
     <Compile Remove="Backend\Games\Overwatch\OverwatchIntegration.cs" />

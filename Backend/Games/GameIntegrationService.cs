@@ -14,6 +14,7 @@ using Segra.Backend.Games.GrandTheftAuto;
 using Segra.Backend.Games.RainbowSixSiege;
 using Segra.Backend.Games.Wardogs;
 using Segra.Backend.Games.Deadlock;
+using Segra.Backend.Games.Aimbeast;
 using Segra.Backend.Games.Battlefield6;
 using Segra.Backend.Games.Valorant;
 using Segra.Backend.Games.Overwatch;
@@ -43,6 +44,8 @@ namespace Segra.Backend.Games
         private const int RAINBOW_SIX_SIEGE_IGDB_ID = 7360;
         private const int WARDOGS_IGDB_ID = 388285;
         private const int DEADLOCK_IGDB_ID = 301298;
+        private const int AIMBEAST_IGDB_ID = 124750;
+        private const int AIMBEAST_STEAM_ID = 1100990;
         private const int BATTLEFIELD_6_IGDB_ID = 317407;
         private const int VALORANT_IGDB_ID = 126459;
         private const int OVERWATCH_IGDB_ID = 125174;
@@ -99,6 +102,8 @@ namespace Segra.Backend.Games
                     _gameIntegration = new WardogsIntegration();
                 else if ((igdbId == DEADLOCK_IGDB_ID || gameName?.Equals("Deadlock", StringComparison.OrdinalIgnoreCase) == true) && integrations.Deadlock.Enabled)
                     _gameIntegration = new DeadlockIntegration();
+                else if ((igdbId == AIMBEAST_IGDB_ID || gameName?.Equals("Aimbeast", StringComparison.OrdinalIgnoreCase) == true || IsAimbeastLauncher(exePath)) && integrations.Aimbeast.Enabled)
+                    _gameIntegration = new AimbeastIntegration();
                 else if ((igdbId == BATTLEFIELD_6_IGDB_ID || gameName?.Equals("Battlefield 6", StringComparison.OrdinalIgnoreCase) == true) && integrations.Battlefield6.Enabled)
                     _gameIntegration = new Battlefield6Integration();
                 else if ((igdbId == VALORANT_IGDB_ID || gameName?.Equals("VALORANT", StringComparison.OrdinalIgnoreCase) == true) && integrations.Valorant.Enabled)
@@ -129,6 +134,14 @@ namespace Segra.Backend.Games
                 _lock.Release();
             }
         }
+
+        public static void OnResetHotkey() => _gameIntegration?.OnResetHotkey();
+
+#if WINDOWS
+        // Steam starts Aimbeast.exe, which the game list doesn't know, so neither the id nor the name is found from it
+        private static bool IsAimbeastLauncher(string? exePath) =>
+            exePath != null && SteamUtils.GetAppInfoFromExePath(exePath)?.AppId == AIMBEAST_STEAM_ID;
+#endif
 
         // The newest Call of Duty runs as the HQ launcher's own cod.exe with a generic window title, so it can't be told apart
         private static bool IsCallOfDutyHq(string? exePath) =>
