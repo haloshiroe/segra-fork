@@ -1,6 +1,10 @@
-<img height="100" src="https://cdn.segra.tv/icon.png"/>
+MODIFIED FORK OF SEGRA, HERE BE DRAGONS, DO NOT USE IF YOU DON'T KNOW WHAT CHANGES ARE HERE.
 
+
+<img height="100" src="https://cdn.segra.tv/icon.png"/>
 **Segra** is an open-source game recorder built on Open Broadcaster Software (OBS). It records your games in the background, lets you clip the good parts with a hotkey, and uploads them to [Segra.tv](https://segra.tv).
+
+
 
 ### Clip Editor
 
@@ -110,4 +114,4 @@ See our [Privacy Policy](https://segra.tv/privacy).
 ## Acknowledgments
 - **[OBS Studio](https://obsproject.com)**: Segra records through OBS (libobs).
 - **[ObsKit.NET](https://github.com/Segergren/ObsKit.NET)**: C# bindings for libobs, written for Segra.
-- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)**: for video and image encoding.  
+- **[FFmpeg](https://github.com/FFmpeg/FFmpeg)**: for video and image encoding.
